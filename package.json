@@ -1,0 +1,33 @@
+{
+  "name": "publish-pace",
+  "version": "1.0.0",
+  "description": "A fail-closed throttle for scripts that publish to stores and platforms: check() before the upload, record() after, limits per platform in one JSON policy.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./policy.example.json": "./policy.example.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "publish-pace": "bin/publish-pace.js"
+  },
+  "files": ["index.js", "bin", "policy.example.json", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["publish", "upload", "rate-limit", "throttle", "pace", "store", "release", "automation", "safety", "cli"],
+  "author": "Jeffrey Dick",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeffrey-nz/publish-pace.git"
+  },
+  "homepage": "https://github.com/jeffrey-nz/publish-pace#readme",
+  "bugs": {
+    "url": "https://github.com/jeffrey-nz/publish-pace/issues"
+  }
+}

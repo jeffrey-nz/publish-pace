@@ -1,0 +1,48 @@
+{
+  "_about": [
+    "An example policy for publish-pace. The four platforms are invented: replace them with the places you publish to.",
+    "Keep each limit well inside the platform's own rules, and write down why in 'reason' and where you read it in 'sources'.",
+    "Windows are rolling: perHour 1 h, perDay 24 h, perWeek 7 days, perMonth 30 days."
+  ],
+  "defaults": {
+    "update": { "perHour": 3, "perDay": 12 }
+  },
+  "platforms": {
+    "asset-store": {
+      "name": "Example Asset Store",
+      "mode": "paced",
+      "status": "set",
+      "new": { "firstLiveBeforeNext": true, "maxPending": 2, "perDay": 1, "perWeek": 2, "noRepeatDays": 365 },
+      "update": { "perHour": 2, "perDay": 6 },
+      "totalPerMonth": 6,
+      "reason": "The store reviews every listing by hand and counts each submission, new or updated, against a monthly cap. One new listing a day, two a week, two in review at once, and nothing new until the first one is approved.",
+      "sources": ["https://example.com/asset-store/submission-guidelines"]
+    },
+    "music-distributor": {
+      "name": "Example Music Distributor",
+      "mode": "paced",
+      "status": "set",
+      "hold": "holds/music-distributor.json",
+      "new": { "firstLiveBeforeNext": true, "maxPending": 1, "minGapDays": 7, "perMonth": 2, "noRepeatDays": 30 },
+      "update": { "perHour": 1, "perDay": 2 },
+      "reason": "Streaming services treat many releases in a short time as spam and act on the whole account. One release at a time, a week apart, two a month, and no cancel-and-re-upload within 30 days. While holds/music-distributor.json exists, nothing is sent at all.",
+      "sources": ["https://example.com/distributor/help/release-limits"]
+    },
+    "stock-photos": {
+      "name": "Example Stock Agency",
+      "mode": "paced",
+      "status": "proposed",
+      "new": { "perHour": 10, "perDay": 40, "perWeek": 200, "noRepeatDays": 365 },
+      "reason": "Each photo is a separate item and the agency accepts batches, but it rejects bulk dumps and near-duplicates. A capped batch a day, spread over the hours, and no photo sent twice.",
+      "sources": ["https://example.com/stock/contributor-terms"]
+    },
+    "video-channel": {
+      "name": "Example Video Channel",
+      "mode": "record",
+      "status": "set",
+      "note": "Decided to count only: the channel's own upload limit is far above what is posted.",
+      "reason": "Uploads are counted per day so a change in reach can be compared with the pace, but nothing is refused here.",
+      "sources": ["https://example.com/video/upload-limits"]
+    }
+  }
+}
